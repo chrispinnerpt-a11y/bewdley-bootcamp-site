@@ -58,7 +58,12 @@ The booking system lives at `https://booking.bewdleybootcamp.co.uk` (separate re
   `onrender.com` preview address the embed stays blank; use the "open in its own
   window" link under it.
 - The nav "Sign Up" button goes straight to the app's login screen (`/#/login`).
-  Every other book/join button goes to the Booking tab.
+  General "book a class" buttons go to the Booking tab.
+- **Prices link straight to the booking system.** Memberships, class blocks and PT blocks go to
+  `https://booking.bewdleybootcamp.co.uk/#/account/buy` (the app's Account page, which has the Buy list; logged-out
+  visitors log in first and are brought back to it). Pay as you go goes to the app's timetable,
+  because single classes are paid for when booked. A single PT session can't be bought online, so it
+  goes to `contact.html`. On the pricing cards and boards the whole block is the link.
 - Facts quoted on the site that come from the booking system. Update both if they change:
   15 minute booking and cancellation cut-off, booking two months ahead, classes capped
   at 12, 60 minute classes Mon/Wed/Fri/Sat and 45 minute classes Tue/Thu.

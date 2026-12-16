@@ -294,6 +294,25 @@ h4 { font-family: var(--cond); font-weight: 600; text-transform: uppercase;
   color: var(--green); white-space: nowrap; }
 .board-price small { font-family: var(--cond); font-size: 0.95rem; color: var(--faint); letter-spacing: 0.06em; }
 
+/* Price rows that link to the booking system: the whole row is the link */
+.board-rows li.board-buy { display: block; padding: 0; }
+.board-buy a {
+  display: grid; grid-template-columns: 1fr auto 116px; align-items: center; column-gap: 20px;
+  padding: 18px 0; color: inherit; text-decoration: none;
+}
+.board-cta {
+  font-family: var(--cond); font-weight: 600; font-size: 0.9rem; text-transform: uppercase;
+  letter-spacing: 0.1em; text-align: center; white-space: nowrap; color: var(--bone);
+  border: 2px solid var(--green); padding: 8px 12px;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.board-buy a:hover .board-cta, .board-buy a:focus-visible .board-cta { background: var(--green); color: #0C0E0C; }
+@media (max-width: 620px) {
+  .board-buy a { grid-template-columns: 1fr auto; row-gap: 12px; }
+  .board-buy .board-cta { grid-column: 1; grid-row: 2; justify-self: start; min-width: 116px; }
+  .board-buy .board-price { grid-column: 2; grid-row: 1 / span 2; }
+}
+
 .board-note { margin-top: 22px; font-size: 0.9rem; color: var(--faint); }
 
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
@@ -517,6 +536,9 @@ h4 { font-family: var(--cond); font-weight: 600; text-transform: uppercase;
 }
 .pricing-copy { font-size: 0.95rem; color: var(--mist); flex: 1; margin-bottom: 26px; }
 .pricing-btn { align-self: flex-start; padding: 13px 26px; font-size: 0.95rem; }
+/* Stretch the button's link over the card, so tapping anywhere on it works */
+.pricing-btn::after { content: ""; position: absolute; inset: 0; }
+.pricing-card .pricing-btn:hover { transform: none; }  /* a transform would shrink the stretched link to the button */
 
 /* Featured — unlimited monthly */
 .pricing-card--featured {
